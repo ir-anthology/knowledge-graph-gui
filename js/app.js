@@ -11,6 +11,7 @@ import { initSearch, updateSearchInside } from "./search.js";
 import { renderFilterChips } from "./filterChips.js";
 import { initSettings } from "./settings.js";
 import { renderFooter } from "./footer.js";
+import { renderNav } from "./nav.js";
 
 let currentFetchController = null;
 let isLoadingMore = false;
@@ -19,6 +20,7 @@ let previousScrollPosition = 0;
 let previousLimit = 50;
 
 async function init() {
+  renderNav();
   renderFooter();
 
   const initialState = getInitialState();

@@ -3,7 +3,7 @@ export function renderFooter(containerId = "app-footer") {
   if (!container) return;
 
   container.innerHTML = `
-    <footer class="bg-gradient-light py-2 py-xl-3 mt-3 mt-md-4 mt-xl-5">
+    <footer class="bg-gradient-light py-4 py-xl-3 mt-3 mt-md-4 mt-xl-5">
       <div class="container-fluid">
         <p class="text-muted small col-12 px-0 px-sm-3 footer-content">
           <span class="footer-left">
