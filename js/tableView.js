@@ -113,13 +113,14 @@ function renderTableBody(vars, bindings, state) {
                 let displayValue = cellData.value;
 
                 if (varName === 'Entity') {
-                    const uri = row['URI']?.value;
-                    if (uri) {
-                        td.innerHTML = `<a href="${uri}" target="_blank" class="text-blue-600 hover:underline">${displayValue}</a>`;
-                    } else {
-                        td.textContent = displayValue;
-                    }
-                    td.className = `px-4 py-3 text-sm text-gray-900 break-words ${widthClass}`;
+                    const entityTitle = displayValue;
+                    const entityUri = row['URI']?.value || '';
+                    td.className = `clickable-cell px-4 py-3 text-sm text-blue-600 break-words ${widthClass}`;
+                    td.dataset.entityColumn = 'Entity';
+                    td.dataset.entityTitle = entityTitle;
+                    td.dataset.entityUri = entityUri;
+                    td.dataset.entityType = currentEntityType;
+                    td.textContent = displayValue;
                 } else if (CLICKABLE_COLUMNS.includes(varName)) {
                     const entityTitle = row['Entity']?.value || displayValue;
                     const entityUri = row['URI']?.value || '';
