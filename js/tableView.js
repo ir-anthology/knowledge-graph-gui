@@ -1,11 +1,11 @@
 const HIDDEN_COLUMNS = ["URI"];
 const CLICKABLE_COLUMNS = [
   "Entity",
-  "Publication",
-  "Venue",
-  "Author",
-  "Coauthor",
-  "Year",
+  "Publications",
+  "Venues",
+  "Authors",
+  "Coauthors",
+  "Years",
   "2020s",
   "2010s",
   "2000s",
@@ -27,11 +27,11 @@ function renderTable(data, state) {
 
 const COLUMN_WIDTHS = {
   Entity: "w-auto min-w-[200px]",
-  Publication: "w-24",
-  Venue: "w-24",
-  Author: "w-24",
-  Coauthor: "w-24",
-  Year: "w-20",
+  Publications: "w-24",
+  Venues: "w-24",
+  Authors: "w-24",
+  Coauthors: "w-24",
+  Years: "w-20",
   "2020s": "w-20",
   "2010s": "w-20",
   "2000s": "w-20",
@@ -99,7 +99,7 @@ function renderTableBody(vars, bindings, state) {
   const tbody = document.getElementById("table-body");
   if (!tbody) return;
 
-  const currentEntityType = state?.entity || "Author";
+  const currentEntityType = state?.entity || "Venues";
 
   tbody.innerHTML = "";
 

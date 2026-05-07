@@ -88,11 +88,11 @@ PREFIX ex: <https://ir.webis.de/kg/>
 
 SELECT (?entity_label AS ?Entity)
        (?entity_URI   AS ?URI)
-       (COUNT(DISTINCT ?publication_label) AS ?Publication)
-       (COUNT(DISTINCT ?venue_label)       AS ?Venue)
-       (COUNT(DISTINCT ?coauthor_label)    AS ?Coauthor)
-       (COUNT(DISTINCT ?author_label)      AS ?Author)
-       (COUNT(DISTINCT ?year_label)        AS ?Year)
+       (COUNT(DISTINCT ?publications_label) AS ?Publications)
+       (COUNT(DISTINCT ?venues_label)       AS ?Venues)
+       (COUNT(DISTINCT ?coauthors_label)    AS ?Coauthors)
+       (COUNT(DISTINCT ?authors_label)      AS ?Authors)
+       (COUNT(DISTINCT ?years_label)        AS ?Years)
        (COUNT(DISTINCT ?2020s_label)       AS ?2020s)
        (COUNT(DISTINCT ?2010s_label)       AS ?2010s)
        (COUNT(DISTINCT ?2000s_label)       AS ?2000s)
@@ -101,57 +101,57 @@ SELECT (?entity_label AS ?Entity)
 WHERE {
   VALUES ?entityType { "$ENTITY_TYPE" }
 
-  ?publication_URI ex:type "Publication" ;
-                   ex:label ?publication_label ;
-                   ex:isConnectedTo ?year_URI .
+  ?publications_URI ex:type "Publication" ;
+                   ex:label ?publications_label ;
+                   ex:isConnectedTo ?years_URI .
 
   OPTIONAL {
-    ?publication_URI ex:isConnectedTo ?venue_URI .
-    ?venue_URI ex:type "Venue" ;
-               ex:label ?venue_label .
+    ?publications_URI ex:isConnectedTo ?venues_URI .
+    ?venues_URI ex:type "Venue" ;
+                ex:label ?venues_label .
   }
 
   OPTIONAL {
-    ?publication_URI ex:isConnectedTo ?author_URI .
-    ?author_URI ex:type "Author" ;
-                ex:label ?author_label .
+    ?publications_URI ex:isConnectedTo ?authors_URI .
+    ?authors_URI ex:type "Author" ;
+                 ex:label ?authors_label .
   }
 
   OPTIONAL {
-    ?publication_URI ex:isConnectedTo ?author_URI .
-    ?publication_URI ex:isConnectedTo ?coauthor_URI .
+    ?publications_URI ex:isConnectedTo ?authors_URI .
+    ?publications_URI ex:isConnectedTo ?coauthors_URI .
 
-    ?coauthor_URI ex:type "Author" ;
-                  ex:label ?coauthor_label .
+    ?coauthors_URI ex:type "Author" ;
+                   ex:label ?coauthors_label .
 
-    FILTER(?coauthor_URI != ?author_URI)
+    FILTER(?coauthors_URI != ?authors_URI)
   }
 
   OPTIONAL {
-    ?year_URI ex:type "Year" ;
-              ex:label ?year_label .
+    ?years_URI ex:type "Year" ;
+              ex:label ?years_label .
   }
 
   OPTIONAL {
-    ?publication_URI ex:isConnectedTo ?2020s_URI .
+    ?publications_URI ex:isConnectedTo ?2020s_URI .
     ?2020s_URI ex:type "2020s" ;
                ex:label ?2020s_label .
   }
 
   OPTIONAL {
-    ?publication_URI ex:isConnectedTo ?2010s_URI .
+    ?publications_URI ex:isConnectedTo ?2010s_URI .
     ?2010s_URI ex:type "2010s" ;
                ex:label ?2010s_label .
   }
 
   OPTIONAL {
-    ?publication_URI ex:isConnectedTo ?2000s_URI .
+    ?publications_URI ex:isConnectedTo ?2000s_URI .
     ?2000s_URI ex:type "2000s" ;
                ex:label ?2000s_label .
   }
 
   OPTIONAL {
-    ?publication_URI ex:isConnectedTo ?Pre2000s_URI .
+    ?publications_URI ex:isConnectedTo ?Pre2000s_URI .
     ?Pre2000s_URI ex:type "Pre2000s" ;
                   ex:label ?Pre2000s_label .
   }
@@ -159,11 +159,11 @@ WHERE {
   $FILTERS
 
   BIND(
-    IF(?entityType = "Coauthor", ?coauthor_URI,
-    IF(?entityType = "Author",   ?author_URI,
-    IF(?entityType = "Publication", ?publication_URI,
-    IF(?entityType = "Venue",       ?venue_URI,
-    IF(?entityType = "Year",        ?year_URI,
+    IF(?entityType = "Coauthors", ?coauthors_URI,
+    IF(?entityType = "Authors",   ?authors_URI,
+    IF(?entityType = "Publications", ?publications_URI,
+    IF(?entityType = "Venues",       ?venues_URI,
+    IF(?entityType = "Years",        ?years_URI,
     IF(?entityType = "2020s",       ?2020s_URI,
     IF(?entityType = "2010s",       ?2010s_URI,
     IF(?entityType = "2000s",       ?2000s_URI,
@@ -171,11 +171,11 @@ WHERE {
   AS ?entity_URI)
 
   BIND(
-    IF(?entityType = "Coauthor", ?coauthor_label,
-    IF(?entityType = "Author",   ?author_label,
-    IF(?entityType = "Publication", ?publication_label,
-    IF(?entityType = "Venue",       ?venue_label,
-    IF(?entityType = "Year",        ?year_label,
+    IF(?entityType = "Coauthors", ?coauthors_label,
+    IF(?entityType = "Authors",   ?authors_label,
+    IF(?entityType = "Publications", ?publications_label,
+    IF(?entityType = "Venues",       ?venues_label,
+    IF(?entityType = "Years",        ?years_label,
     IF(?entityType = "2020s",       ?2020s_label,
     IF(?entityType = "2010s",       ?2010s_label,
     IF(?entityType = "2000s",       ?2000s_label,
@@ -190,11 +190,11 @@ LIMIT $LIMIT
 OFFSET $OFFSET
 `;
 const VALID_ENTITIES = [
-  "Author",
-  "Coauthor",
-  "Venue",
-  "Publication",
-  "Year",
+  "Authors",
+  "Coauthors",
+  "Venues",
+  "Publications",
+  "Years",
   "2020s",
   "2010s",
   "2000s",
